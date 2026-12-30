@@ -3,10 +3,13 @@ import { supabase } from './lib/supabase';
 import confetti from 'canvas-confetti';
 import UnfvLogo from './components/UnfvLogo';
 import UnfvBuilding from './components/UnfvBuilding';
-import { 
-  SnowFallingEffect, 
-  SantaHatOverlay 
-} from './components/ChristmasDecorations';
+import {
+  GoldenSparklesEffect,
+  NewYearFireworkLights,
+  NewYearBannerPill,
+  CardHeaderLights,
+  PartyHatOverlay
+} from './components/NewYearDecorations';
 import { 
   Send, 
   Lock, 
@@ -27,10 +30,13 @@ const FACEBOOK_URL = import.meta.env.VITE_FACEBOOK_URL || 'https://www.facebook.
 // Preguntas sugeridas para rotar con el dado 🎲 (estilo UNFV / NGL)
 const VILLARREAL_PROMPTS = [
   '¿te gusta alguien en este momento?',
+  'algo que nunca me dijiste antes que acabe el año 👀',
   '¿qué es lo que más te llama la atención de mí? 👀',
+  '¿con quién de la Villarreal te gustaría empezar el año? 🥂',
   '¿tienes un crush secreto conmigo? 🫣',
   '¿alguna vez te dio pena hablarme en la facultad?',
   'dime algo que nunca te atreviste a decirme en persona.',
+  'tu propósito secreto para este nuevo ciclo ✨',
   '¿con quién de la Villarreal saldrías sin pensarlo? 🤫',
   '¿cuál es tu anécdota favorita en la universidad? ✨',
   'una canción que te recuerde a mí 🎵',
@@ -184,10 +190,18 @@ export default function App() {
       localStorage.setItem('ngl_spam_strikes', '0');
 
       confetti({
-        particleCount: 110,
-        spread: 90,
-        origin: { y: 0.6 },
-        colors: ['#dc2626', '#16a34a', '#ffd700', '#ffffff', '#f55f15'] // Rojo navideño, verde pino, dorado, blanco nieve y naranja villarrealino
+        particleCount: 70,
+        angle: 60,
+        spread: 65,
+        origin: { x: 0.25, y: 0.6 },
+        colors: ['#ffd700', '#f59e0b', '#ffffff', '#f55f15']
+      });
+      confetti({
+        particleCount: 70,
+        angle: 120,
+        spread: 65,
+        origin: { x: 0.75, y: 0.6 },
+        colors: ['#ffd700', '#f59e0b', '#ffffff', '#f55f15']
       });
 
       setEnviado(true);
@@ -209,9 +223,10 @@ export default function App() {
     <div className="min-h-[100dvh] w-full unfv-bg flex flex-col justify-between items-center px-4 py-3 sm:py-6 md:py-8 text-white relative overflow-x-hidden select-none">
       
       {/* ======================================================== */}
-      {/* DECORACIÓN NAVIDEÑA (Copos de nieve cayendo sutilmente) */}
+      {/* DECORACIÓN DE AÑO NUEVO (Destellos y fuegos artificiales) */}
       {/* ======================================================== */}
-      <SnowFallingEffect />
+      <GoldenSparklesEffect />
+      <NewYearFireworkLights />
       
       {/* ======================================================== */}
       {/* 1. IMAGEN DE LA FACULTAD (ESQUINA INFERIOR IZQUIERDA) */}
@@ -222,20 +237,20 @@ export default function App() {
           src="/facultad.png" 
           alt="Facultad UNFV" 
           onError={() => setFacultadError(true)}
-          className="pointer-events-none z-10 fixed left-[-8px] bottom-1 sm:left-4 sm:bottom-2 md:left-8 md:bottom-4 w-32 sm:w-44 md:w-64 max-h-48 md:max-h-60 object-contain opacity-90 transition-all select-none" 
+          className="pointer-events-none z-0 fixed left-[-8px] bottom-1 sm:left-4 sm:bottom-2 md:left-8 md:bottom-4 w-32 sm:w-44 md:w-64 max-h-48 md:max-h-60 object-contain opacity-90 transition-all select-none" 
         />
       ) : (
-        <UnfvBuilding className="fixed left-[-10px] bottom-1 sm:left-4 sm:bottom-2 md:left-8 md:bottom-4 w-32 h-28 sm:w-40 sm:h-36 md:w-60 md:h-52 z-10 opacity-90 transition-all" />
+        <UnfvBuilding className="fixed left-[-10px] bottom-1 sm:left-4 sm:bottom-2 md:left-8 md:bottom-4 w-32 h-28 sm:w-40 sm:h-36 md:w-60 md:h-52 z-0 opacity-90 transition-all" />
       )}
 
       {/* ======================================================== */}
       {/* 2. LEMA "ORGULLO VILLAREALINO" (ESQUINA INFERIOR DERECHA) */}
       {/* ======================================================== */}
-      <div className="pointer-events-none z-10 fixed right-3 bottom-3 sm:right-6 sm:bottom-4 md:right-10 md:bottom-6 rotate-[-8deg] text-right transition-all">
-        <span className="font-handwriting text-2xl sm:text-3xl md:text-4xl font-bold text-[#f55f15] tracking-wide block drop-shadow-[0_2px_8px_rgba(0,0,0,0.9)] leading-tight">
+      <div className="pointer-events-none z-0 fixed right-3 bottom-3 sm:right-6 sm:bottom-4 md:right-10 md:bottom-6 rotate-[-8deg] text-right transition-all">
+        <span className="font-handwriting text-2xl sm:text-3xl md:text-4xl font-bold text-[#f55f15] tracking-wide block drop-shadow-md leading-tight">
           Orgullo<br />Villarealino
         </span>
-        <svg className="w-24 sm:w-28 md:w-36 h-3 sm:h-4 text-[#f55f15] mt-[-4px] ml-auto drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]" viewBox="0 0 100 12" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
+        <svg className="w-24 sm:w-28 md:w-36 h-3 sm:h-4 text-[#f55f15] mt-[-4px] ml-auto" viewBox="0 0 100 12" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round">
           <path d="M 5 6 Q 50 12 95 4" />
         </svg>
       </div>
@@ -281,30 +296,23 @@ export default function App() {
           {!enviado ? (
             <div className="space-y-3.5 sm:space-y-4">
               
-              {/* TARJETA DIVIDIDA (100% IGUAL AL SCREENSHOT + DETALLES NAVIDEÑOS SUTILES) */}
-              <div className="w-full rounded-[26px] sm:rounded-[30px] overflow-hidden shadow-2xl shadow-black/90 border-t-2 border-white/30 border-x border-b border-white/10 transition-transform duration-300 hover:shadow-orange-950/20 backdrop-blur-sm relative">
-                
-                {/* Cabecera de la Tarjeta: Naranja NGL con Luces Minúsculas Integradas */}
-                <div className="bg-[#f55f15] px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3.5 relative overflow-hidden">
-                  
-                  {/* Minifocos cálidos decorativos en el borde superior de la barra */}
-                  <div className="absolute top-1 right-3 flex items-center gap-2 pointer-events-none select-none opacity-85">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-200 animate-glow-warm drop-shadow-[0_0_4px_#ffd56b]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-red-300 animate-glow-alt drop-shadow-[0_0_4px_#ff4d4d]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-glow-warm drop-shadow-[0_0_4px_#6ee7b7]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-100 animate-glow-alt drop-shadow-[0_0_4px_#fef3c7]" />
-                  </div>
+              {/* BANNER COMPACTO DE AÑO NUEVO */}
+              <NewYearBannerPill />
 
-                  <div className="flex items-center gap-3.5">
+              {/* TARJETA DIVIDIDA (NARANJA UNFV + BORDE DORADO + GORRITO DE FIESTA) */}
+              <div className="w-full rounded-[26px] sm:rounded-[30px] overflow-hidden shadow-2xl shadow-black/90 border-[2px] border-[#f5b82e]/85 transition-transform duration-300 hover:shadow-amber-950/30">
+                
+                {/* Cabecera de la Tarjeta: Naranja UNFV con detalles sutiles de Año Nuevo */}
+                <div className="bg-gradient-to-r from-[#f55f15] via-[#ff6a1a] to-[#ea580c] px-4 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between gap-3 relative overflow-hidden border-b border-[#f5b82e]/60">
+                  
+                  <div className="flex items-center gap-3.5 relative z-10">
                     {/* ======================================================== */}
-                    {/* AVATAR / ICONO PERSONALIZADO CON GORRO NAVIDEÑO */}
-                    {/* Archivo: ngl-public/public/icono.png */}
+                    {/* AVATAR / ICONO DE LA URRACA (PRESERVADO) CON GORRO DE FIESTA */}
                     {/* ======================================================== */}
                     <div className="relative flex-shrink-0">
-                      {/* Gorrito de Papá Noel sobre el avatar bien calibrado */}
-                      <SantaHatOverlay className="absolute -top-3.5 -left-3.5 w-9 sm:w-10 h-8 sm:h-9 z-20 pointer-events-none drop-shadow-lg transform -rotate-6" />
+                      <PartyHatOverlay className="absolute -top-4 -left-2.5 w-8 sm:w-9 h-8 sm:h-9 z-20 pointer-events-none drop-shadow-md transform -rotate-12" />
 
-                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#110e0c] flex items-center justify-center flex-shrink-0 shadow-md overflow-hidden border border-black/20">
+                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#110e0c] flex items-center justify-center flex-shrink-0 shadow-md overflow-hidden border-2 border-[#fde047] ring-1 ring-black/20">
                         {!iconFailedAll ? (
                           <img 
                             src={ICON_FORMATS[iconFormatIdx]} 
@@ -325,17 +333,19 @@ export default function App() {
                       </div>
                     </div>
 
-                    {/* Nombre y subtítulo */}
+                    {/* Nombre y subtítulo (Esencia UNFV en negro nítido) */}
                     <div className="leading-tight text-black">
-                      <div className="font-extrabold text-[15px] sm:text-base tracking-tight flex items-center gap-1">
-                        <span>@urracavillarrealina</span>
-                        <span className="text-xs">✨</span>
+                      <div className="font-extrabold text-[15px] sm:text-base tracking-tight">
+                        @urracavillarrealina
                       </div>
                       <div className="text-[12px] sm:text-[13px] font-semibold text-black/90">
                         send me anonymous confessions
                       </div>
                     </div>
                   </div>
+
+                  {/* Lucecitas y destellos limpios a la derecha */}
+                  <CardHeaderLights />
                 </div>
 
                 {/* Cuerpo de la Tarjeta: Café oscuro con textarea y dado */}
@@ -399,7 +409,7 @@ export default function App() {
                 <span className="text-slate-400 text-xs">duran 24h</span>
               </div>
 
-              {/* Botón Principal: ¡Enviar confesión! 🎁 */}
+              {/* Botón Principal: ¡Enviar confesión! 🥂 */}
               <button
                 type="button"
                 onClick={handleSubmit}
@@ -414,7 +424,7 @@ export default function App() {
                 ) : (
                   <span className="flex items-center gap-2">
                     <span>¡Enviar confesión!</span>
-                    <span>🎁</span>
+                    <span>🥂</span>
                   </span>
                 )}
               </button>
@@ -439,21 +449,15 @@ export default function App() {
 
             </div>
           ) : (
-            /* Pantalla de Éxito Navideña (Carta al Polo Norte) */
-            <div className="w-full rounded-[28px] bg-[#261e1b] border-t-2 border-white/20 border-x border-b border-white/10 p-7 sm:p-8 shadow-2xl text-center animate-fade-in relative overflow-hidden">
-              
-              {/* Resplandor cálido de fondo */}
-              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 bg-orange-500/10 rounded-full blur-2xl pointer-events-none" />
-
-              <div className="w-16 h-16 mx-auto rounded-full bg-emerald-500/20 border-2 border-emerald-400 flex items-center justify-center mb-4 shadow-lg shadow-emerald-950/40">
-                <span className="text-3xl">📮</span>
+            /* Pantalla de Éxito (Año Nuevo) */
+            <div className="w-full rounded-[28px] bg-[#261e1b] border-[2px] border-[#f5b82e]/75 p-7 sm:p-8 shadow-2xl text-center animate-fade-in relative overflow-hidden">
+              <div className="absolute top-0 left-1/2 -translate-x-1/2 w-48 h-20 bg-amber-400/10 rounded-full blur-2xl pointer-events-none" />
+              <div className="w-16 h-16 mx-auto rounded-full bg-amber-500/15 border-2 border-[#fde047] flex items-center justify-center mb-5 shadow-lg shadow-amber-950/30">
+                <span className="text-3xl">🥂</span>
               </div>
-              <h2 className="text-2xl font-black text-white mb-2 flex items-center justify-center gap-2">
-                <span>¡Deseo Enviado!</span>
-                <span>✨</span>
-              </h2>
-              <p className="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
-                Tu confesión anónima ha sido sellada y depositada con éxito en el buzón secreto de <strong>@urracavillarrealina</strong> 🎄🤫
+              <h2 className="text-2xl font-black text-white mb-2">¡Confesión Enviada! ✨</h2>
+              <p className="text-xs sm:text-sm text-slate-300 mb-6">
+                Tu mensaje anónimo ha sido entregado a <strong>@urracavillarrealina</strong> con éxito y total privacidad.
               </p>
               <div className="space-y-3">
                 <button
@@ -461,7 +465,7 @@ export default function App() {
                   className="w-full py-3.5 px-6 rounded-full font-bold text-white bg-[#f55f15] hover:bg-[#e04f08] transition-all flex items-center justify-center gap-2 shadow-lg cursor-pointer"
                 >
                   <RotateCcw className="w-4 h-4" />
-                  <span>Enviar otro deseo navideño</span>
+                  <span>Enviar otra confesión</span>
                 </button>
                 <a
                   href={FACEBOOK_URL}

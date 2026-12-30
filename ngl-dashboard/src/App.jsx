@@ -3,10 +3,11 @@ import { supabase } from './lib/supabase';
 import { timeAgo } from './utils/timeAgo';
 import UnfvLogo from './components/UnfvLogo';
 import UnfvBuilding from './components/UnfvBuilding';
-import { 
-  ChristmasStickerDecorations, 
-  ChristmasWhiteBodyDecorations 
-} from './components/ChristmasSticker';
+import {
+  NewYearStickerDecorations,
+  PartyHatOverlay,
+  ChampagneToast
+} from './components/NewYearSticker';
 import { 
   Lock, 
   MessageSquare, 
@@ -682,25 +683,20 @@ export default function App() {
               <p className="text-[11px] sm:text-xs text-slate-500 font-medium">Toma captura de pantalla o cópialo</p>
             </div>
 
-            {/* CONTENEDOR DEL STICKER CON BORDE GRIS/AZULADO DEFINIDO Y SOMBRA CLARA (IDÉNTICO AL ORIGINAL) */}
-            <div className="w-full rounded-[24px] sm:rounded-[34px] overflow-hidden shadow-xl shadow-slate-300/60 bg-white border-[2.5px] border-slate-300 my-2.5 relative">
+            {/* CONTENEDOR DEL STICKER DE AÑO NUEVO CON BORDE DORADO */}
+            <div className="w-full rounded-[24px] sm:rounded-[34px] overflow-hidden shadow-xl shadow-slate-300/60 bg-white border-[2.5px] border-[#f5b82e] my-2.5 relative">
               
-              {/* CABECERA ROJA NAVIDEÑA */}
-              <div className="bg-[#d91424] px-4 sm:px-6 py-4 text-white relative flex items-center justify-center gap-3 sm:gap-4 overflow-hidden border-b-[2px] border-slate-300">
+              {/* CABECERA AZUL NOCHE DE AÑO NUEVO */}
+              <div className="bg-gradient-to-br from-[#060d1f] via-[#0c1a38] to-[#070f24] px-3 sm:px-5 py-4 text-white relative flex items-center justify-between gap-2 sm:gap-3 overflow-hidden border-b-[2px] border-[#f5b82e]">
                 
-                {/* Copos y puntos de nieve en cabecera roja */}
-                <ChristmasStickerDecorations />
+                {/* Fuegos artificiales, estrellas y serpentinas doradas */}
+                <NewYearStickerDecorations />
 
-                {/* Icono de la Urraca con Sombrerito de Santa */}
-                <div className="relative flex-shrink-0 z-10">
-                  {/* Sombrerito de Papá Noel sobre el avatar */}
-                  <img
-                    src="/gorro-santa.png"
-                    alt="Gorro Santa"
-                    className="absolute -top-3 -left-3 w-8 sm:w-9 h-7 sm:h-8 object-contain z-20 pointer-events-none drop-shadow-md transform -rotate-6"
-                  />
+                {/* Icono de la Urraca (preservado) con Gorro de Fiesta y doble aro dorado */}
+                <div className="relative flex-shrink-0 z-10 ml-1">
+                  <PartyHatOverlay className="absolute -top-4 -left-2.5 w-8 sm:w-10 h-8 sm:h-10 z-20 pointer-events-none drop-shadow-md transform -rotate-12" />
 
-                  <div className="w-12 h-12 sm:w-14 sm:h-14 min-w-[48px] sm:min-w-[56px] max-w-[48px] sm:max-w-[56px] rounded-full bg-[#110e0c] border-[2.5px] border-white shadow-md overflow-hidden flex items-center justify-center">
+                  <div className="w-12 h-12 sm:w-14 sm:h-14 min-w-[48px] sm:min-w-[56px] max-w-[48px] sm:max-w-[56px] rounded-full bg-[#110e0c] border-2 border-[#fde047] ring-2 ring-[#b45309] shadow-md overflow-hidden flex items-center justify-center">
                     {!iconFailedAll ? (
                       <img 
                         src={ICON_FORMATS[iconFormatIdx]} 
@@ -714,18 +710,34 @@ export default function App() {
                   </div>
                 </div>
 
-                {/* Textos del Encabezado Navideño */}
-                <div className="text-left flex flex-col justify-center relative z-10">
-                  <div className="text-[11px] sm:text-[13px] font-black text-white uppercase tracking-wider leading-tight">
+                {/* Textos del Encabezado */}
+                <div className="text-center flex flex-col items-center justify-center relative z-10 min-w-0 flex-1">
+                  <div className="text-[10px] sm:text-[12px] font-black text-white uppercase tracking-wider leading-tight drop-shadow-sm">
                     SEND ME ANONYMOUS
                   </div>
-                  <div className="text-2xl sm:text-3xl font-black text-white tracking-tight flex items-center gap-1.5 leading-none drop-shadow-sm my-0.5">
-                    <span>Confessions</span>
-                    <span className="text-amber-300 text-lg sm:text-xl">😇</span>
+                  <div className="text-[22px] sm:text-[28px] font-black text-white tracking-tight leading-none drop-shadow-[0_2px_4px_rgba(0,0,0,0.6)] my-0.5 select-none">
+                    Confess
+                    <span className="relative inline-block">
+                      <span>&#305;</span>
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="#fde047"
+                        className="w-3 h-3 sm:w-3.5 sm:h-3.5 absolute -top-0.5 left-1/2 -translate-x-1/2 drop-shadow-[0_0_4px_rgba(251,191,36,0.9)]"
+                        aria-hidden="true"
+                      >
+                        <path d="M12 1.5L14.9 8.2L22 9L16.6 13.8L18.2 21L12 17.2L5.8 21L7.4 13.8L2 9L9.1 8.2L12 1.5Z" />
+                      </svg>
+                    </span>
+                    ons
                   </div>
-                  <div className="mt-1 inline-flex items-center gap-1 bg-black/40 text-white font-bold text-[10px] sm:text-[11px] px-2.5 py-0.5 rounded-full border border-white/20 w-fit">
+                  <div className="mt-1 inline-flex items-center gap-1 bg-[#050a18]/85 text-white font-bold text-[10px] sm:text-[11px] px-2.5 sm:px-3 py-0.5 rounded-full border border-[#f5b82e]/85 w-fit shadow-sm">
                     <span>@urracavillarrealina</span>
                   </div>
+                </div>
+
+                {/* Copas de champán brindando */}
+                <div className="relative flex-shrink-0 z-10">
+                  <ChampagneToast className="w-12 h-14 sm:w-14 sm:h-16 drop-shadow-md" />
                 </div>
               </div>
 

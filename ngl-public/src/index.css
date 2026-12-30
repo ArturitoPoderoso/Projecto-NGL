@@ -11,61 +11,58 @@
   }
 }
 
-/* ======================================================== */
-/* ANIMACIONES NAVIDEÑAS: LUCES PARPADEANTES Y NIEVE CAYENDO */
-/* ======================================================== */
-@keyframes snowFall {
+@keyframes sparkleFall {
   0% {
-    transform: translateY(-10vh) translateX(0);
+    transform: translateY(-5vh) translateX(0) scale(0.8);
     opacity: 0;
   }
   15% {
-    opacity: 0.85;
+    opacity: 0.75;
   }
   85% {
-    opacity: 0.85;
+    opacity: 0.65;
   }
   100% {
-    transform: translateY(105vh) translateX(25px);
+    transform: translateY(105vh) translateX(18px) scale(1);
     opacity: 0;
   }
 }
 
-@keyframes lightGlowWarm {
+@keyframes twinkleSoft {
   0%, 100% {
-    opacity: 0.4;
-    filter: drop-shadow(0 0 2px rgba(255, 200, 60, 0.3));
-  }
-  50% {
-    opacity: 1;
-    filter: drop-shadow(0 0 10px rgba(255, 220, 100, 0.95));
-  }
-}
-
-@keyframes lightGlowAlt {
-  0%, 100% {
-    opacity: 0.9;
-    filter: drop-shadow(0 0 9px rgba(255, 170, 40, 0.9));
-  }
-  50% {
     opacity: 0.35;
-    filter: drop-shadow(0 0 2px rgba(255, 150, 20, 0.2));
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.06);
   }
 }
 
-.animate-snow {
-  animation: snowFall linear infinite;
+@keyframes fireworkBurst {
+  0%, 100% {
+    opacity: 0.12;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 0.48;
+    transform: scale(1.06);
+  }
+}
+
+.animate-sparkle-fall {
+  animation: sparkleFall linear infinite;
   will-change: transform, opacity;
 }
 
-.animate-glow-warm {
-  animation: lightGlowWarm 2.4s ease-in-out infinite;
-  will-change: opacity, filter;
+.animate-twinkle-soft {
+  animation: twinkleSoft 3.2s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
-.animate-glow-alt {
-  animation: lightGlowAlt 2.8s ease-in-out infinite;
-  will-change: opacity, filter;
+.animate-firework-burst {
+  animation: fireworkBurst 3.6s ease-in-out infinite;
+  will-change: opacity, transform;
 }
 
 * {
